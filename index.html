@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monu | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#6366f1;
+      --secondary:#22c55e;
+      --bg:#0f172a;
+      --card:#111827;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+    }
+    *{margin:0;padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif}
+    body{
+    background:linear-gradient(135deg,#0f172a,#020617);
+    color:var(--text)}
+
+    /* NAVBAR */
+    header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(15,23,42,.8);
+    backdrop-filter:blur(12px)}
+    nav{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 20px}
+    nav h1{
+    color:#fff;
+    font-size:22px
+    }
+    nav a{
+    color:var(--muted);
+    margin-left:20px;
+    text-decoration:none;
+    font-weight:500
+    }
+    nav a:hover{
+    color:#fff
+    }
+
+    section{
+    max-width:1200px;
+    margin:auto;
+    padding:80px 20px
+    }
+    h2{font-size:32px;
+    margin-bottom:15px
+    }
+    p{color:var(--muted);
+    line-height:1.7
+    }
+
+    /* HERO */
+    .hero{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:40px;
+    align-items:center
+    }
+    .hero h2 span{
+    color:var(--primary)
+    }
+    .btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    border-radius:30px;
+    background:var(--primary);
+    color:#fff;
+    text-decoration:none
+    }
+
+    /* CARDS */
+    .grid{
+    
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+    margin-top:30px
+    }
+    .card{
+    background:linear-gradient(180deg,#111827,#020617);
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 20px 40px rgba(0,0,0,.5);
+    transition:.3s
+    }
+    .card:hover{
+    transform:translateY(-8px)
+    }
+
+    /* TODO */
+    .todo-box{
+    display:flex;
+    gap:10px;
+    margin-top:20px
+    }
+    .todo-box input{
+    flex:1;
+    padding:12px;
+    border-radius:12px;
+    border:none;
+    outline:none
+    }
+    .todo-box button{
+    background:var(--secondary);
+    border:none;
+    padding:12px 18px;
+    border-radius:12px;
+    color:#fff;
+    cursor:pointer
+    }
+    ul li{
+        list-style:none;
+        background:#020617;
+        margin-top:10px;
+        padding:12px;
+        border-radius:10px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center
+    }
+    ul li button{
+        background:#ef4444;
+        border:none;
+        padding:6px 10px;
+        border-radius:8px;
+        color:#fff;
+        cursor:pointer
+    }
+
+    /* PRODUCTS */
+    .filters{
+        display:flex;
+        gap:15px;
+        margin-top:20px
+    }
+    select{
+        padding:10px;
+        border-radius:10px;
+        border:none;
+        outline:none
+    }
+
+    footer{
+        text-align:center;
+        padding:30px;
+        color:var(--muted)
+    }
+
+    @media(max-width:768px){
+        .hero{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <h1>Monu.dev</h1>
+    <div>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#todo">To-Do</a>
+      <a href="#products">Products</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="about">
+  <div>
+    <h2>Hi, I'm <span>Monu</span></h2>
+    <p>Computer Science student & aspiring software engineer. This modern project is built for ApexPlanet Internship Task-4 using HTML, CSS & JavaScript.</p>
+    <a class="btn" href="#projects">View Work</a>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+    <div class="card">Modern Portfolio Website</div>
+    <div class="card">To-Do App with Local Storage</div>
+    <div class="card">Product Filter & Sort App</div>
+  </div>
+</section>
+
+<section id="todo">
+  <h2>Smart To-Do App</h2>
+  <div class="todo-box">
+    <input id="taskInput" placeholder="Add new task...">
+    <button onclick="addTask()">Add</button>
+  </div>
+  <ul id="taskList"></ul>
+</section>
+
+<section id="products">
+  <h2>Product Store</h2>
+  <div class="filters">
+    <select id="category" onchange="renderProducts()">
+      <option value="all">All</option>
+      <option value="tech">Tech</option>
+      <option value="fashion">Fashion</option>
+    </select>
+    <select id="sort" onchange="renderProducts()">
+      <option value="rating">Sort by Rating</option>
+      <option value="price">Sort by Price</option>
+    </select>
+  </div>
+  <div class="grid" id="productList"></div>
+</section>
+
+<footer>
+  © 2026 Monu | ApexPlanet Internship Task-4
+</footer>
+
+<script>
+let tasks=JSON.parse(localStorage.getItem("tasks"))||[];
+function addTask(){const i=document.getElementById("taskInput");if(!i.value)return;tasks.push(i.value);localStorage.setItem("tasks",JSON.stringify(tasks));i.value="";renderTasks()}
+function renderTasks(){const ul=document.getElementById("taskList");ul.innerHTML="";tasks.forEach((t,i)=>ul.innerHTML+=`<li>${t}<button onclick="removeTask(${i})">X</button></li>`)}
+function removeTask(i){tasks.splice(i,1);localStorage.setItem("tasks",JSON.stringify(tasks));renderTasks()}
+renderTasks();
+
+const products=[
+{name:"Laptop",category:"tech",price:50000,rating:4.6},
+{name:"Headphones",category:"tech",price:2500,rating:4.3},
+{name:"T-Shirt",category:"fashion",price:900,rating:4.1},
+{name:"Shoes",category:"fashion",price:2800,rating:4.7}
+];
+function renderProducts(){let c=document.getElementById("category").value;let s=document.getElementById("sort").value;let list=[...products];if(c!="all")list=list.filter(p=>p.category===c);list.sort((a,b)=>b[s]-a[s]);const div=document.getElementById("productList");div.innerHTML="";list.forEach(p=>div.innerHTML+=`<div class="card"><h3>${p.name}</h3><p>₹${p.price}</p><p>⭐ ${p.rating}</p></div>`)}
+renderProducts();
+</script>
+
+</body>
+</html>
